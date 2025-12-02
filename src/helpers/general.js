@@ -88,7 +88,7 @@ function isAuth() {
     <img src={toOptimizedImage(image)} .../>
  */
 function toOptimizedImage(imageUrl) {
-  if (!imageUrl.startsWith('/') || imageUrl.endsWith("imgcdn=true")) return imageUrl;
+  if (!imageUrl || !imageUrl.startsWith('/') || imageUrl.endsWith("imgcdn=true")) return imageUrl;
   return imageUrl + 
           (imageUrl.includes("?") ? "&" : "?") + 
           "imgcdn=true";
